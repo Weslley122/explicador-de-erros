@@ -1,0 +1,4 @@
+# finais de linha LF no repositório, em qualquer sistema
+* text=auto eol=lf
+*.svg text eol=lf
+*.woff2 binary
