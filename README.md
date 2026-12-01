@@ -2,6 +2,25 @@
 
 Cole uma mensagem de erro e veja **o que aconteceu**, **onde olhar** e **como debugar**, passo a passo.
 
+![Tela "Explicar erro" no tema claro: um TypeError de React reconhecido pela base, a stack trace anotada apontando ListaProdutos.jsx linha 14, os passos de debug e a segunda opinião da IA local](docs/explicar-claro.png)
+
+<table>
+<tr>
+<td width="50%"><img src="docs/resolver-escuro.png" alt="Painel 'A IA resolve para você' no tema escuro: depois dos 4 passos feitos, a IA explica o problema e mostra o código corrigido com as linhas que saíram e as que entraram (+2 −2)"></td>
+<td width="50%" valign="top">
+
+**Quando os passos não bastam**
+
+Depois de seguir os passos de debug, o botão **Não consegui resolver** manda para a IA local o erro, o seu código, os passos que você marcou e o que você já tentou.
+
+Ela devolve o arquivo inteiro corrigido, e o app compara linha a linha com o original: o que saiu aparece apagado com `−`, o que entrou aparece destacado com `+`. Você confere exatamente o que mudou antes de copiar.
+
+Na imagem, a IA trocou `useState()` por `useState([])` e protegeu o `.map`.
+
+</td>
+</tr>
+</table>
+
 - **Base de erros local** (`src/data/errorBase.js`): 51 erros comuns de JavaScript, React, Node.js, Java, Spring Boot, Python, SQL e Git, reconhecidos na hora por expressões regulares. O texto da explicação usa o que a regex capturou (o nome da propriedade, a porta, o módulo…).
 - **Onde olhar**: lê a stack trace, ignora bibliotecas e runtime (`node_modules`, `java.*`, `org.springframework.*`, `site-packages`) e aponta a primeira linha do **seu** código.
 - **IA local** com [Ollama](https://ollama.com): explica qualquer erro, inclusive os que a base não conhece, usando o que a base encontrou como contexto. Nada sai do seu computador.
